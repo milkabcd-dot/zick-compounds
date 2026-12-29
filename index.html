@@ -1,91 +1,662 @@
-
-
-דילוג לתוכן
-שימוש ב-Gmail עם קוראי מסך
-1 מתוך 687
-משחק
-דואר נכנס
-
-I VisiBomb I
-קבצים מצורפים
-0:16 ‎(לפני 0 דקות)‎
-אני
-
-
- קובץ מצורף אחד
-  •  נסרק על ידי Gmail
-index.html
-100%
-הקובץ הזה שותף איתך. חשוב לא להזין מידע רגיש או ללחוץ על קישורים לא מוכרים.
 <!doctype html>
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1b2a55">
 <title>זיק - רובוט התרכובות</title>
-<link rel="icon" href="assets/img/zick.webp">
-<link rel="stylesheet" href="css/style.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  color-scheme:dark;
+  --bg:#060b1e;
+  --card:#101936;
+  --ink:#eefaff;
+  --teal:#3ff0c2;
+  --gold:#ffc93c;
+  --bad:#ff5d73;
+  --ok:#3ecf6e;
+  --purple:#b06cf7;
+}
+html,body{
+  margin:0;
+  padding:0;
+  width:100%;
+  max-width:100%;
+  overflow-x:hidden;
+  background:radial-gradient(circle at 20% 20%,#1b1548 0%,#060b1e 55%,#040612 100%);
+  min-height:100vh;
+  color:var(--ink);
+  font:16px/1.55 "Rubik","Segoe UI",Arial,sans-serif;
+}
+body{padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+main{position:relative;max-width:440px;margin:auto;padding:8px;overflow-x:hidden}
+#top{display:flex;gap:6px;align-items:center;font-weight:900;font-size:.92rem}
+#bar{flex:1;height:26px;border:2px solid var(--ink);border-radius:14px;position:relative;overflow:hidden;text-align:center;line-height:22px;background:#0a1128}
+#fill{position:absolute;inset:0 0 0 auto;background:linear-gradient(90deg,var(--teal),#1fa37f);width:0;transition:width .5s}
+#bar span{position:relative;text-shadow:0 1px 3px #000}
+.icon-btn{width:auto;margin:0;padding:4px 10px;border-radius:10px;background:var(--card);border:2px solid #2b3a67;color:var(--ink);cursor:pointer;font:inherit;font-size:.9rem}
+.icon-btn:hover{border-color:var(--teal)}
+#goal{margin-top:6px;font-weight:700;color:var(--gold);text-align:center;font-size:.92rem}
+canvas{width:100%;border:5px solid #040712;border-radius:26px;touch-action:none;display:block;margin-top:6px;box-shadow:0 0 32px #3ff0c233;background:#070b1d}
+.credit{text-align:center;font-size:.78rem;color:#93a3c7;margin:8px 0 4px}
+#box{
+  position:fixed;
+  inset:0;
+  width:100%;
+  max-width:100%;
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior-x:none;
+  touch-action:pan-y;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+  background:rgba(5,9,24,.96);
+  padding:calc(14px + env(safe-area-inset-top,0px)) 16px 32px;
+  z-index:20;
+}
+#box::-webkit-scrollbar{display:none;width:0;height:0}
+#box[hidden]{display:none}
+.in{max-width:410px;width:100%;margin:auto;overflow-x:hidden}
+.hero{text-align:center;margin:2px 0 8px}
+.hero h1{margin:6px 0 2px;font-size:1.5rem;color:var(--gold);font-weight:900}
+.hero p.sub{margin:0 0 8px;color:var(--teal);font-weight:700;font-size:1rem}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+.step-btn{
+  margin:0;
+  justify-content:center;
+  text-align:center;
+  padding:8px 6px;
+  border-radius:10px;
+  background:#0b132b;
+  border:2px solid #263765;
+  color:#b6c7ea;
+  font-weight:700;
+  font-size:.84rem;
+}
+.step-btn.active{background:#132a44;border-color:var(--teal);color:var(--ink)}
+.step-panel[hidden]{display:none}
+.step-list{display:flex;flex-direction:column;gap:8px;margin:8px 0 12px}
+.step-item{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  background:var(--card);
+  border:1px solid #24335f;
+  border-radius:12px;
+  padding:10px 12px;
+  font-size:.9rem;
+}
+.step-num{
+  background:var(--gold);
+  color:#241800;
+  font-weight:900;
+  min-width:24px;
+  height:24px;
+  line-height:24px;
+  text-align:center;
+  border-radius:50%;
+  flex-shrink:0;
+}
+
+.tag{display:inline-block;background:var(--teal);color:#04241c;border-radius:8px;padding:2px 12px;font-weight:900;font-size:.82rem}
+.story{background:var(--card);border-right:4px solid var(--purple);border-radius:10px;padding:11px 13px;font-size:.94rem;margin:10px 0;word-wrap:break-word}
+h2{color:var(--gold);margin:10px 0 6px;font-weight:900;font-size:1.25rem}
+button{display:flex;gap:10px;align-items:center;width:100%;text-align:right;margin-top:9px;padding:11px 12px;font:inherit;color:var(--ink);background:var(--card);border:2px solid #263765;border-radius:12px;cursor:pointer;word-wrap:break-word}
+button:hover:not(:disabled){border-color:var(--teal)}
+button b{background:#22315e;border-radius:8px;min-width:28px;height:28px;line-height:28px;text-align:center;flex-shrink:0}
+button.sel{border-color:var(--teal);background:#123c45}
+button.correct{border-color:var(--ok)!important;background:rgba(62,207,110,.2)!important}
+button.wrong{border-color:var(--bad)!important;background:rgba(255,93,115,.2)!important}
+button.go{justify-content:center;background:var(--gold);border-color:var(--gold);color:#241800;font-weight:900;text-align:center}
+button.sec{justify-content:center;background:transparent;border-color:#3a4e87;font-weight:700}
+button:disabled{opacity:.65;cursor:default}
+.feedback{margin-top:12px;padding:12px;border-radius:12px;background:#0b132b;border:2px solid #2b3a67;font-size:.93rem}
+.feedback.ok{border-color:var(--ok)}
+.feedback.bad{border-color:var(--bad)}
+.feedback h3{margin:0 0 6px;font-size:1.05rem}
+.feedback.ok h3{color:var(--ok)}
+.feedback.bad h3{color:var(--bad)}
+.report{margin:10px 0;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid #263765;font-size:.9rem}
+.report div{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #2b3a67}
+.report div:last-child{border-bottom:none}
+.ok-txt{color:var(--ok);font-weight:700}
+.bad-txt{color:var(--bad);font-weight:700}
+.win-scene{position:relative;height:200px;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 80% 25%,#1b285e 0%,#060a1c 70%);border:2px solid #2b3a67;margin:10px 0 14px}
+.win-earth{position:absolute;top:18px;right:20px;width:92px;height:92px;animation:pulseEarth 3s ease-in-out infinite}
+.win-zick{position:absolute;bottom:12px;left:14px;width:76px;height:76px;animation:flyToEarth 4.2s ease-in-out infinite}
+@keyframes flyToEarth{
+  0%{transform:translate(0,0) rotate(28deg) scale(1);opacity:1}
+  80%{transform:translate(225px,-105px) rotate(32deg) scale(.62);opacity:1}
+  100%{transform:translate(238px,-112px) rotate(35deg) scale(.42);opacity:0}
+}
+@keyframes pulseEarth{
+  0%,100%{filter:drop-shadow(0 0 12px rgba(63,240,194,.45))}
+  50%{filter:drop-shadow(0 0 24px rgba(63,240,194,.85))}
+}
+</style>
 </head>
-<body class="booting">
-<canvas id="view" aria-label="עולם המשחק"></canvas>
-<div id="flash"></div>
-<div id="floaters" aria-hidden="true"></div>
-
-<header id="hud" class="off">
-  <div class="tank" role="progressbar" aria-label="המכל של זיק" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-    <div id="cells"></div><b id="pct">0%</b>
+<body>
+<main>
+  <div id="top">
+    <div id="bar"><div id="fill"></div><span id="pc">0%</span></div>
+    <span id="sp">⚡0</span>
+    <button class="icon-btn" id="repBtn" type="button" aria-label="דוח תשובות">📊</button>
+    <button class="icon-btn" id="mu" type="button" aria-label="מוזיקה">🔊</button>
   </div>
-  <div class="row">
-    <div class="sparks" id="sparks"><img src="assets/img/spark.webp" alt="ניצוצות"><b id="sparkN">0</b></div>
-    <div id="goal" aria-live="polite"></div>
-    <div class="btns">
-      <button class="ib" id="helpBtn" type="button" aria-label="איך משחקים"><svg viewBox="0 0 24 24"><path d="M8.5 9a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.2-1.5 2.3M12 18.5v.1"/></svg></button>
-      <button class="ib" id="repBtn" type="button" aria-label="דוח תשובות"><svg viewBox="0 0 24 24"><path d="M5 19v-6M12 19V5M19 19v-9"/></svg></button>
-      <button class="ib" id="muteBtn" type="button" aria-label="השתקה" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10z"/><path class="on" d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/><path class="mut" d="M16 10l5 5M21 10l-5 5"/></svg></button>
-    </div>
-  </div>
-  <div id="mapBox"><canvas id="map" width="128" height="224" aria-hidden="true"></canvas><span id="left"></span></div>
-</header>
-
-<div id="toast" role="status"></div>
-<div id="coach" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M26 34V14a5 5 0 0 1 10 0v14l11 3c4 1 6 4 5 8l-3 13c-1 4-4 6-8 6H32c-3 0-5-1-7-4L14 40c-2-3 2-7 6-5z"/></svg></div>
-
-<section id="onb" aria-roledescription="carousel" aria-label="היכרות עם המשחק">
-  <button id="skip" type="button">דילוג</button>
-  <div id="card">
-    <div id="pager"></div>
-    <footer>
-      <button id="prev" class="ib" type="button" aria-label="הקודם"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-      <div id="dots"></div>
-      <button id="next" class="go" type="button">הבא</button>
-    </footer>
-  </div>
-</section>
-
-<section id="sheet" class="off" role="dialog" aria-label="חידה"><div id="sheetIn"></div></section>
-<section id="modal" class="off" role="dialog" aria-modal="true"><div id="modalIn"></div></section>
-<div id="cover"><img src="assets/img/zick.webp" alt=""><p>טוענים את הכוכב…</p></div>
+  <div id="goal">🎯 אספו 2 ניצוצות צהובים ⚡ כדי לפתוח מולקולה</div>
+  <canvas id="c" width="400" height="620"></canvas>
+  <div class="credit">עריכה: מילכה ברקו גרש</div>
+  <div id="box"></div>
+</main>
 
 <script>
-/* If 3D cannot run, say so and offer the original 2D game. */
-window.fatal = function (m) {
-  var c = document.getElementById('cover'); c.className = 'err';
-  c.innerHTML = '<img src="assets/img/zick-sad.webp" alt=""><p>לא הצלחנו להפעיל את התצוגה התלת־ממדית במכשיר הזה.</p><a class="go" href="original/index.html">לגרסה הדו־ממדית</a><small dir="ltr"></small>';
-  c.querySelector('small').textContent = m || '';
-};
-window.addEventListener('error', function (e) { if (document.body.classList.contains('booting')) fatal(e.message); });
+window.addEventListener('error', function(e){
+  const b = document.getElementById('box');
+  if(b){
+    b.hidden = false;
+    b.innerHTML = '<div class="in"><h2>שגיאה בהפעלת הסקריפט</h2><p class="story">' + (e.message || 'שגיאה לא ידועה') + '</p></div>';
+  }
+});
+
+(function(){
+const $=id=>document.getElementById(id), c=$('c'), x=c.getContext('2d');
+const W=800, H=1450;
+
+const M=[
+  ['המטבח','CO₂','פחמן דו-חמצני','יסוד מול תרכובת','הבועות בכוס',
+   'תמר שפכה חומץ על סודה לשתייה. הופיעו בועות, והגז שנאסף העכיר מי סיד.',
+   'מה אפשר להסיק?','נוצר חומר חדש, פחמן דו-חמצני','הסודה רק התמוססה','החומץ רתח','הבועות הן אוויר שהיה בכוס',
+   'הגז מעכיר מי סיד — סימן ל-CO₂ שנוצר בתגובה כימית.'],
+  ['המעבדה','H₂O','מים','יסוד מול תרכובת','שני גזים ממים',
+   'יואב העביר זרם חשמלי במים. בשתי מבחנות הצטברו גזים, ובאחת נפח הגז כפול מבשנייה.',
+   'מה מלמד הניסוי?','המים הם תרכובת של מימן וחמצן','המים הם יסוד','המים הם תערובת של שני גזים','המים התאדו',
+   'חומר שאפשר לפרק כימית לחומרים פשוטים יותר הוא תרכובת.'],
+  ['החוף','NaCl','מלח בישול','תערובות ותרכובות','מה נשאר בצלחת',
+   'נועם השאירה צלחת עם מי ים בשמש. המים התאדו ונשארו גבישים לבנים, בעיקר מלח בישול.',
+   'איזה משפט נכון?','מי ים הם תערובת ומלח בישול הוא תרכובת','מי ים הם תרכובת','מלח בישול הוא יסוד','האידוי פירק את המלח ליסודות',
+   'אידוי מפריד תערובת. כדי לפרק תרכובת צריך תהליך כימי.'],
+  ['המעבדה','C₆H₁₂O₆','סוכר (גלוקוז)','יסוד מול תרכובת','הקרמל שנשרף',
+   'כשמחממים סוכר לבן במבחנה יבשה לזמן ממושך, הוא משחיר והופך לגוש פחם שחור, ועל הדפנות הקרות של המבחנה מופיעות טיפות מים.',
+   'מה מוכיח הניסוי לגבי הסוכר?','הסוכר הוא תרכובת שמכילה פחמן, מימן וחמצן','הסוכר הוא יסוד ששינה מצב צבירה','הסוכר היה מעורבב מראש עם פחם ומים','המים הגיעו מהזכוכית של המבחנה',
+   'בחימום הסוכר התפרק לחומרים חדשים — פחמן שחור ואדי מים (H₂O). חומר המתפרק לחומרים פשוטים יותר בתהליך כימי הוא תרכובת.'],
+  ['החממה','NH₃','אמוניה','נוסחאות ואטומים','ספירת אטומים',
+   'בחממה מדברים על דשן שמייצרים מאמוניה. על הלוח כתוב: 2NH₃.',
+   'כמה אטומים יש בסך הכול?','8','4','6','5',
+   '2 מולקולות, ובכל אחת אטום חנקן אחד ושלושה אטומי מימן (2 × 4 = 8).'],
+  ['הגג','O₃','אוזון','יסוד מול תרכובת','שלושה באותה מולקולה',
+   'במולקולת אוזון קשורים שלושה אטומי חמצן זה לזה.',
+   'מהו האוזון?','יסוד','תרכובת','תערובת','תמיסה',
+   'יש בו רק סוג אטום אחד (חמצן), ולכן הוא יסוד מולקולרי.'],
+  ['הסדנה','FeS','ברזל גופרי','תערובות ותרכובות','המגנט הפסיק לעבוד',
+   'לפני החימום מגנט משך את הברזל מתוך אבקת ברזל וגופרית. אחרי החימום נוצר מוצק שחור, והמגנט כבר לא הפריד ביניהם.',
+   'למה?','נוצרה תרכובת עם תכונות חדשות','הגופרית התאדתה כולה','המגנט התקלקל','הברזל נעלם',
+   'בתרכובת היסודות קשורים כימית ואינם שומרים על תכונותיהם המקוריות.'],
+  ['החדר','C₆H₁₂O₆','גלוקוז','נוסחאות ואטומים','משקה האנרגיה',
+   'על התווית של משקה כתוב שיש בו גלוקוז.',
+   'כמה יסודות שונים יש בגלוקוז?','3','24','6','12',
+   'פחמן (C), מימן (H) וחמצן (O) — 3 יסודות שונים. 24 הוא מספר האטומים הכולל.'],
+  ['המעבדה','MgO','מגנזיום חמצני','שימור מסה','סרט המגנזיום',
+   'שרפו סרט מגנזיום על מאזניים פתוחים באוויר. לאחר השריפה נוצר אפר לבן שמסתו גדולה ממסת הסרט המקורי.',
+   'מה ההסבר לעלייה במסה?','המגנזיום הגיב עם חמצן מהאוויר ליצירת MgO','נוצרה מסה יש מאין','המאזניים איבדו כיול','האור מהלהבה הוסיף מסה',
+   'המערכת הייתה פתוחה — אטומי החמצן מהאוויר התחברו למגנזיום והוסיפו למסת המוצק.'],
+  ['המעבדה','Ca(OH)₂','סידן הידרוקסיד','נוסחאות ואטומים','סוגריים בנוסחה',
+   'על בקבוקון במעבדה מופיעה הנוסחה Ca(OH)₂.',
+   'כמה אטומי חמצן יש בנוסחה זו?','2','1','3','4',
+   'המספר 2 שמחוץ לסוגריים מכפיל את כל מה שבתוכם: אטום Ca אחד, 2 אטומי O ו-2 אטומי H.']
+];
+
+const AT=[[400,1140],[170,980],[630,960],[260,790],[600,720],[180,580],[520,510],[250,360],[610,300],[380,145]];
+const TOPICS=[...new Set(M.map(m=>m[3]))];
+const stats=Object.fromEntries(TOPICS.map(t=>[t,{ok:0,tot:0}]));
+let right=0, asked=0;
+
+const STARS=Array.from({length:120},(_,i)=>({
+  x:(i*173)%W, y:(i*293)%H,
+  r:0.8+(i%4)*0.65,
+  ph:(i*1.3)%6.28,
+  col:i%7===0?'#a5f3fc':i%11===0?'#fde68a':'#ffffff'
+}));
+
+const ZICK_SVG=`<svg viewBox="0 0 120 120" width="90" height="90" aria-label="זיק הרובוט">
+  <defs>
+    <radialGradient id="hg" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="65%" stop-color="#d7e4f2"/><stop offset="100%" stop-color="#7c93b5"/></radialGradient>
+    <radialGradient id="th" cx="50%" cy="20%" r="80%"><stop offset="0%" stop-color="#3ff0c2"/><stop offset="100%" stop-color="#3ff0c200"/></radialGradient>
+  </defs>
+  <ellipse cx="60" cy="108" rx="18" ry="8" fill="url(#th)"/>
+  <rect x="57" y="6" width="6" height="16" rx="3" fill="#9fb3cc"/>
+  <circle cx="60" cy="7" r="5" fill="#3ff0c2"/>
+  <rect x="20" y="38" width="10" height="22" rx="5" fill="#7c93b5"/>
+  <rect x="90" y="38" width="10" height="22" rx="5" fill="#7c93b5"/>
+  <rect x="27" y="21" width="66" height="52" rx="26" fill="url(#hg)"/>
+  <rect x="36" y="32" width="48" height="28" rx="14" fill="#09152b"/>
+  <path d="M44 46 Q50 38 56 46" stroke="#3ff0c2" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M64 46 Q70 38 76 46" stroke="#3ff0c2" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <rect x="42" y="75" width="36" height="28" rx="12" fill="url(#hg)"/>
+  <circle cx="60" cy="89" r="7" fill="#3ff0c2"/>
+  <rect x="29" y="79" width="12" height="18" rx="6" fill="#9fb3cc"/>
+  <rect x="79" y="79" width="12" height="18" rx="6" fill="#9fb3cc"/>
+</svg>`;
+
+const EARTH_SVG=`<svg viewBox="0 0 100 100" class="win-earth" aria-label="כדור הארץ">
+  <defs>
+    <radialGradient id="eg" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="65%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0c4a6e"/></radialGradient>
+  </defs>
+  <circle cx="50" cy="50" r="46" fill="url(#eg)"/>
+  <path d="M22 36 Q34 26 46 34 Q42 48 30 50 Z" fill="#4ade80"/>
+  <path d="M56 26 Q72 22 78 38 Q70 50 58 46 Q52 38 56 26 Z" fill="#4ade80"/>
+  <path d="M36 60 Q52 54 62 70 Q52 84 38 76 Z" fill="#4ade80"/>
+  <circle cx="50" cy="50" r="46" fill="none" stroke="rgba(165,243,252,.5)" stroke-width="3"/>
+</svg>`;
+
+let p, bat, sparks, score, items, fx, target, keys={}, paused=true, msg='', mt=0, safe=0, last=0, T=0, cam={x:0,y:0};
+const rnd=(a,b)=>a+Math.random()*(b-a), dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y), say=(t,s=2.6)=>{msg=t;mt=s};
+
+function makeItem(t){
+  const spd=t==='h'?rnd(65,115):t==='s'?rnd(18,34):t==='e'?rnd(14,28):0;
+  const ang=rnd(0,Math.PI*2);
+  return {t, x:rnd(55,W-55), y:rnd(90,H-150), vx:Math.cos(ang)*spd, vy:Math.sin(ang)*spd, ph:rnd(0,6.28)};
+}
+
+function reset(){
+  p={x:400,y:1330,a:-1.57};
+  bat=sparks=score=right=asked=0;
+  TOPICS.forEach(t=>{stats[t].ok=0;stats[t].tot=0});
+  target=null; fx=[];
+  items=[
+    ...Array(24).fill('s').map(makeItem),
+    ...Array(8).fill('h').map(makeItem),
+    ...Array(6).fill('e').map(makeItem)
+  ];
+  items.push({t:'s',x:365,y:1250,vx:16,vy:-12,ph:0},{t:'s',x:435,y:1230,vx:-14,vy:-10,ph:1});
+  M.forEach((m,i)=>items.push({t:'m',x:AT[i][0],y:AT[i][1],m,ph:rnd(0,6.28)}));
+}
+
+function pop(x0,y0,col,count=18){
+  for(let i=0;i<count;i++){
+    const a=rnd(0,Math.PI*2), sp=rnd(50,180);
+    fx.push({x:x0,y:y0,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:rnd(.45,.9),col,r:rnd(2,5)});
+  }
+}
+
+function screen(html){
+  paused=true; keys={}; target=null;
+  const b=$('box'); b.hidden=false; b.innerHTML='<div class="in">'+html+'</div>'; b.scrollTop=0; b.scrollLeft=0;
+  return b.firstChild;
+}
+function btn(d,t,f,cls='go'){const e=document.createElement('button');e.type='button';e.className=cls;e.textContent=t;e.onclick=f;d.append(e);return e}
+function close(){$('box').hidden=true;paused=false;safe=1.6}
+
+function showIntro(){
+  let cur=0;
+  const d=screen(`
+    <div class="hero">
+      ${ZICK_SVG}
+      <h1>זיק - רובוט התרכובות</h1>
+      <p class="sub">מחזירים את זיק לכדור הארץ</p>
+    </div>
+    <div class="steps">
+      <button type="button" class="step-btn active" data-i="0">1. מי זה זיק?</button>
+      <button type="button" class="step-btn" data-i="1">2. מה עושים?</button>
+      <button type="button" class="step-btn" data-i="2">3. סכנות ומפה</button>
+    </div>
+    <div class="step-panel" data-p="0">
+      <p class="story">זיק הוא רובוט מחקר שהחללית שלו התרסקה על כוכב רחוק והמכל שלו ריק. עליכם לפענח <strong>10 מולקולות</strong> כדי למלא את המכל ל-100% ולהחזיר אותו הביתה.</p>
+    </div>
+    <div class="step-panel" data-p="1" hidden>
+      <div class="step-list">
+        <div class="step-item"><span class="step-num">1</span><div><b>נועים במרחב:</b> גררו באצבע על המסך או השתמשו בחצים / WASD.</div></div>
+        <div class="step-item"><span class="step-num">2</span><div><b>אוספים ⚡:</b> צריך 2 ניצוצות צהובים כדי לפתוח מולקולה.</div></div>
+        <div class="step-item"><span class="step-num">3</span><div><b>פוגשים ? ועונים:</b> עקבו אחרי החץ הכתום, געו במולקולה וענו נכון.</div></div>
+      </div>
+    </div>
+    <div class="step-panel" data-p="2" hidden>
+      <div class="step-list">
+        <div class="step-item"><span class="step-num">🟣</span><div><b>אנטי-חומר:</b> פגיעה גונבת 2 ניצוצות — התחמקו מהם.</div></div>
+        <div class="step-item"><span class="step-num">⭐</span><div><b>כוכבי בונוס:</b> מעניקים +2 ניצוצות ו-50 נקודות.</div></div>
+        <div class="step-item"><span class="step-num">🗺️</span><div><b>מפת החידות:</b> בפינה השמאלית למעלה רואים כמה תרכובות עוד נשארו.</div></div>
+      </div>
+    </div>
+  `);
+  const sBtns=[...d.querySelectorAll('.step-btn')];
+  const panels=[...d.querySelectorAll('.step-panel')];
+  const actionBtn=btn(d,'הבא ←',()=>{
+    if(cur<2){setStep(cur+1)}
+    else{music();close()}
+  });
+  function setStep(i){
+    cur=i;
+    sBtns.forEach((b,k)=>b.classList.toggle('active',k===i));
+    panels.forEach((pEl,k)=>pEl.hidden=k!==i);
+    actionBtn.textContent=i<2?'הבא ←':'מתחילים! 🚀';
+  }
+  sBtns.forEach(b=>b.onclick=()=>setStep(Number(b.dataset.i)));
+}
+
+function showReport(){
+  const wasPaused=paused;
+  const rows=TOPICS.map(t=>{
+    const s=stats[t], pct=s.tot?Math.round(s.ok/s.tot*100)+'%':'לא תורגל';
+    const cls=s.tot?(s.ok/s.tot>=.7?'ok-txt':'bad-txt'):'';
+    return `<div><span>${t}</span><span class="${cls}">${s.ok}/${s.tot} (${pct})</span></div>`;
+  }).join('');
+  const d=screen(`
+    <span class="tag">דוח התקדמות</span>
+    <h2>סיכום תשובות לפי נושאים</h2>
+    <p>דיוק כללי: <b>${asked?Math.round(right/asked*100)+'% ('+right+'/'+asked+')':'עדיין לא נענו שאלות'}</b></p>
+    <div class="report">${rows}</div>
+  `);
+  btn(d,'חזרה למשחק',()=>{if(wasPaused&&bat>=100)showWin();else close()});
+}
+
+function showWin(){
+  const d=screen(`
+    <span class="tag">המשימה הושלמה!</span>
+    <h2>זיק בדרך לכדור הארץ 🌍🚀</h2>
+    <div class="win-scene">
+      ${EARTH_SVG}
+      <div class="win-zick">${ZICK_SVG}</div>
+    </div>
+    <p class="story">כל הכבוד! פענחתם את כל 10 המולקולות, מילאתם את המכל ל-100%, והחזרתם את זיק הביתה בשלום. ניקוד סופי: <b>${score}</b> (דיוק: ${asked?Math.round(right/asked*100)+'%':'100%'})</p>
+  `);
+  btn(d,'צפייה בדוח תשובות',showReport,'sec');
+  btn(d,'משחק חדש',()=>{reset();close()});
+}
+
+function mission(o){
+  const m=o.m;
+  const d=screen(`
+    <span class="tag">${m[3]} · ${m[0]}</span>
+    <p class="story">${m[5]}</p>
+    <h2>${m[4]} · <bdi dir="ltr">${m[1]}</bdi></h2>
+    <b>${m[6]}</b>
+  `);
+  let sel=null, selEl=null, checked=false;
+  const opts=m.slice(7,11).map((t,i)=>({t,ok:!i})).sort(()=>Math.random()-.5);
+  const els=opts.map((a,i)=>{
+    const e=btn(d,'',()=>{
+      if(checked)return;
+      els.forEach(k=>k.classList.remove('sel'));
+      e.classList.add('sel');
+      sel=a; selEl=e; go.disabled=false;
+    },'');
+    e.innerHTML='<b>'+'אבגד'[i]+'</b><span></span>';
+    e.lastChild.textContent=a.t;
+    return e;
+  });
+
+  const fbBox=document.createElement('div');
+  fbBox.className='feedback';
+  fbBox.hidden=true;
+  d.append(fbBox);
+
+  const go=btn(d,'בדיקת התשובה',()=>{
+    if(!checked){
+      checked=true; asked++; stats[m[3]].tot++;
+      els.forEach(k=>k.disabled=true);
+      if(sel.ok){
+        right++; stats[m[3]].ok++;
+        selEl.classList.add('correct');
+        const idx=items.indexOf(o);
+        if(idx>=0)items.splice(idx,1);
+        bat=Math.min(100,bat+10);
+        score+=100;
+        pop(o.x,o.y,'#3ff0c2',26);
+        fbBox.className='feedback ok';
+        fbBox.innerHTML=`<h3>נכון מאוד! ${m[2]} (<bdi dir="ltr">${m[1]}</bdi>)</h3><div>${m[11]}</div>`;
+        fbBox.hidden=false;
+        go.textContent=bat>=100?'להמראה לכדור הארץ! 🚀':'חזרה לזיק';
+      }else{
+        selEl.classList.add('wrong');
+        fbBox.className='feedback bad';
+        fbBox.innerHTML=`<h3>עדיין לא מדויק</h3><div>קראו שוב את הסיפור ונסו לחשוב מה השתנה בחומר או באטומים.</div>`;
+        fbBox.hidden=false;
+        go.textContent='לנסות שוב';
+      }
+      go.disabled=false;
+      return;
+    }
+    if(sel.ok){
+      if(bat>=100)showWin();
+      else close();
+    }else{
+      checked=false; sel=null; selEl=null;
+      els.forEach(k=>{k.disabled=false;k.classList.remove('sel','wrong','correct')});
+      fbBox.hidden=true;
+      go.textContent='בדיקת התשובה';
+      go.disabled=true;
+    }
+  });
+  go.disabled=true;
+}
+
+function update(d){
+  safe-=d; mt-=d;
+  let dx=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0);
+  let dy=(keys.ArrowDown||keys.KeyS?1:0)-(keys.ArrowUp||keys.KeyW?1:0);
+  if(target){
+    const u=target.x+cam.x-p.x, v=target.y+cam.y-p.y;
+    if(Math.hypot(u,v)>8){dx=u;dy=v}
+  }
+  if(dx||dy){
+    p.a=Math.atan2(dy,dx);
+    p.x=Math.max(30,Math.min(W-30,p.x+Math.cos(p.a)*220*d));
+    p.y=Math.max(30,Math.min(H-30,p.y+Math.sin(p.a)*220*d));
+  }
+
+  for(const o of items){
+    if(o.vx||o.vy){
+      o.x+=o.vx*d; o.y+=o.vy*d;
+      if(o.x<35||o.x>W-35)o.vx*=-1;
+      if(o.y<70||o.y>H-70)o.vy*=-1;
+    }
+    if(dist(o,p)>(o.t==='m'?48:32))continue;
+    if(o.t==='s'){sparks++;score+=10;pop(o.x,o.y,'#ffe566',8);Object.assign(o,makeItem('s'))}
+    else if(o.t==='e'){score+=50;sparks+=2;pop(o.x,o.y,'#fde047',16);say('כוכב בונוס! +2 ניצוצות ו-50 נק׳');Object.assign(o,makeItem('e'))}
+    else if(o.t==='h'){
+      if(safe<=0){
+        sparks=Math.max(0,sparks-2); safe=1.5;
+        pop(p.x,p.y,'#c084fc',14);
+        say('פגיעת אנטי-חומר! איבדתם 2 ניצוצות');
+      }
+    }
+    else if(safe<=0){
+      if(sparks<2)say('צריך 2 ניצוצות ⚡ כדי לפתוח מולקולה',1.2);
+      else{sparks-=2;mission(o)}
+      break;
+    }
+  }
+  fx.forEach(f=>{f.x+=f.vx*d;f.y+=f.vy*d;f.l-=d});
+  fx=fx.filter(f=>f.l>0);
+}
+
+function drawText(t,a,b,s,col='#fff',dir='rtl'){
+  x.font='900 '+s+'px Rubik,Arial,sans-serif';
+  x.fillStyle=col; x.textAlign='center'; x.textBaseline='middle'; x.direction=dir;
+  x.fillText(t,a,b);
+}
+
+function drawStarShape(cx,cy,spikes,outerR,innerR,col){
+  let rot=Math.PI/2*3, step=Math.PI/spikes;
+  x.beginPath(); x.moveTo(cx,cy-outerR);
+  for(let i=0;i<spikes;i++){
+    x.lineTo(cx+Math.cos(rot)*outerR,cy+Math.sin(rot)*outerR); rot+=step;
+    x.lineTo(cx+Math.cos(rot)*innerR,cy+Math.sin(rot)*innerR); rot+=step;
+  }
+  x.closePath(); x.fillStyle=col; x.fill();
+}
+
+function drawZick(px,py){
+  const bob=Math.sin(T*6)*2.5, y=py+bob;
+  x.save();
+  x.globalAlpha=safe>0&&T*8%2<1?.5:1;
+  const tg=x.createRadialGradient(px,y+30,2,px,y+34,18);
+  tg.addColorStop(0,'rgba(63,240,194,.85)'); tg.addColorStop(1,'rgba(63,240,194,0)');
+  x.fillStyle=tg; x.beginPath(); x.ellipse(px,y+34,18,8,0,0,7); x.fill();
+  x.fillStyle='#9fb3cc'; x.fillRect(px-2,y-43,4,12);
+  x.fillStyle=bat>0?'#3ff0c2':'#ff5d73'; x.beginPath(); x.arc(px,y-44,4.5,0,7); x.fill();
+  x.fillStyle='#dce8f5'; x.beginPath(); x.roundRect(px-15,y+2,30,22,8); x.fill();
+  x.fillStyle='#3ff0c2'; x.beginPath(); x.arc(px,y+13,5,0,7); x.fill();
+  x.fillStyle='#8aa0bd';
+  x.beginPath(); x.roundRect(px-23,y+4,7,14,4); x.fill();
+  x.beginPath(); x.roundRect(px+16,y+4,7,14,4); x.fill();
+  const hg=x.createRadialGradient(px-8,y-22,2,px,y-14,24);
+  hg.addColorStop(0,'#ffffff'); hg.addColorStop(.65,'#d7e4f2'); hg.addColorStop(1,'#7c93b5');
+  x.fillStyle=hg; x.beginPath(); x.roundRect(px-23,y-31,46,35,17); x.fill();
+  x.fillStyle='#09152b'; x.beginPath(); x.roundRect(px-16,y-23,32,19,9); x.fill();
+  const e=Math.cos(p.a)*3;
+  x.strokeStyle='#3ff0c2'; x.lineWidth=3; x.lineCap='round';
+  x.beginPath(); x.arc(px-6+e,y-12,4,Math.PI,0); x.stroke();
+  x.beginPath(); x.arc(px+6+e,y-12,4,Math.PI,0); x.stroke();
+  x.restore();
+}
+
+function drawMinimap(){
+  const mx=12, my=12, mw=64, mh=116;
+  const leftMols=items.filter(o=>o.t==='m');
+  x.save();
+  x.fillStyle='rgba(6,11,30,.78)'; x.strokeStyle='rgba(63,240,194,.65)'; x.lineWidth=1.5;
+  x.beginPath(); x.roundRect(mx,my,mw,mh,10); x.fill(); x.stroke();
+  drawText('נותרו: '+leftMols.length,mx+mw/2,my+mh+13,11,'#ffc93c');
+  for(const m of leftMols){
+    const rx=mx+5+(m.x/W)*(mw-10), ry=my+5+(m.y/H)*(mh-10);
+    x.fillStyle='#ffc93c'; x.beginPath(); x.arc(rx,ry,3.2,0,7); x.fill();
+  }
+  const px=mx+5+(p.x/W)*(mw-10), py=my+5+(p.y/H)*(mh-10);
+  x.fillStyle='#3ff0c2'; x.beginPath(); x.arc(px,py,4+Math.sin(T*6)*0.7,0,7); x.fill();
+  x.restore();
+}
+
+function draw(){
+  cam={x:Math.max(0,Math.min(W-400,p.x-200)),y:Math.max(0,Math.min(H-620,p.y-390))};
+  const bg=x.createLinearGradient(0,0,0,620);
+  bg.addColorStop(0,'#06091a'); bg.addColorStop(.5,'#0d102c'); bg.addColorStop(1,'#050817');
+  x.fillStyle=bg; x.fillRect(0,0,400,620);
+
+  x.save(); x.translate(-cam.x,-cam.y);
+
+  const neb=[[180,260,'rgba(112,56,196,.18)',220],[620,540,'rgba(24,148,166,.15)',240],[240,980,'rgba(180,58,128,.12)',210],[580,1220,'rgba(56,112,216,.15)',230]];
+  for(const [nx,ny,nc,nr] of neb){
+    const ng=x.createRadialGradient(nx,ny,10,nx,ny,nr);
+    ng.addColorStop(0,nc); ng.addColorStop(1,'rgba(0,0,0,0)');
+    x.fillStyle=ng; x.beginPath(); x.arc(nx,ny,nr,0,7); x.fill();
+  }
+
+  for(const s of STARS){
+    x.globalAlpha=.35+.65*(0.5+0.5*Math.sin(T*2.2+s.ph));
+    x.fillStyle=s.col; x.beginPath(); x.arc(s.x,s.y,s.r,0,7); x.fill();
+  }
+  x.globalAlpha=1;
+
+  x.fillStyle='#1f2952'; x.beginPath(); x.arc(640,180,46,0,7); x.fill();
+  x.strokeStyle='rgba(165,243,252,.35)'; x.lineWidth=4; x.beginPath(); x.ellipse(640,180,74,16,-0.25,0,7); x.stroke();
+  x.fillStyle='#2a1e4d'; x.beginPath(); x.arc(140,830,30,0,7); x.fill();
+
+  for(const o of items){
+    const y=o.y+Math.sin(T*3+o.ph)*4;
+    if(o.t==='m'){
+      x.save();
+      x.shadowBlur=16; x.shadowColor='#3ff0c2';
+      x.fillStyle='rgba(10,18,44,.9)'; x.strokeStyle='#3ff0c2'; x.lineWidth=2.5;
+      const bw=Math.max(76,o.m[1].length*13+24);
+      x.beginPath(); x.roundRect(o.x-bw/2,y-19,bw,38,12); x.fill(); x.stroke();
+      x.shadowBlur=0;
+      drawText(o.m[1],o.x,y+1,18,'#ffffff','ltr');
+      x.fillStyle='#dffcff'; x.beginPath(); x.arc(o.x,y-31,11,0,7); x.fill();
+      drawText('?',o.x,y-30,15,'#06202a');
+      x.restore();
+    }else if(o.t==='s'){
+      x.save(); x.shadowBlur=14; x.shadowColor='#ffe566'; x.fillStyle='#ffe566';
+      x.beginPath(); x.moveTo(o.x,y-12); x.lineTo(o.x+7,y); x.lineTo(o.x,y+12); x.lineTo(o.x-7,y); x.closePath(); x.fill();
+      x.restore();
+    }else if(o.t==='e'){
+      x.save(); x.shadowBlur=18; x.shadowColor='#fde047';
+      drawStarShape(o.x,y,5,15,7,'#fde047'); drawStarShape(o.x,y,5,7,3,'#ffffff');
+      x.restore();
+    }else if(o.t==='h'){
+      x.save(); x.shadowBlur=20; x.shadowColor='#c084fc';
+      const ag=x.createRadialGradient(o.x,y,3,o.x,y,19);
+      ag.addColorStop(0,'#f5d0fe'); ag.addColorStop(.45,'#a855f7'); ag.addColorStop(1,'#3b0764');
+      x.fillStyle=ag; x.beginPath(); x.arc(o.x,y,16,0,7); x.fill();
+      x.strokeStyle='#e879f9'; x.lineWidth=2;
+      x.beginPath(); x.ellipse(o.x,y,21,8,T*3+o.ph,0,7); x.stroke();
+      x.restore();
+    }
+  }
+
+  const nearest=items.filter(o=>o.t==='m').sort((a,b)=>dist(a,p)-dist(b,p))[0];
+  if(nearest){
+    const a=Math.atan2(nearest.y-p.y,nearest.x-p.x);
+    x.save(); x.translate(p.x+Math.cos(a)*54,p.y+Math.sin(a)*54); x.rotate(a);
+    x.fillStyle='#ffb02e'; x.beginPath(); x.moveTo(13,0); x.lineTo(-7,-9); x.lineTo(-7,9); x.closePath(); x.fill();
+    x.restore();
+  }
+
+  drawZick(p.x,p.y);
+
+  for(const f of fx){
+    x.globalAlpha=Math.max(0,Math.min(1,f.l*1.5));
+    x.fillStyle=f.col; x.beginPath(); x.arc(f.x,f.y,f.r,0,7); x.fill();
+  }
+  x.globalAlpha=1;
+  x.restore();
+
+  drawMinimap();
+
+  if(mt>0){
+    x.fillStyle='rgba(5,9,24,.82)'; x.beginPath(); x.roundRect(18,572,364,34,10); x.fill();
+    drawText(msg,200,590,15,'#fff');
+  }
+}
+
+function loop(t){
+  const d=Math.min(.05,(t-last)/1000); last=t; T+=d;
+  if(!paused)update(d);
+  draw();
+  $('fill').style.width=bat+'%';
+  $('pc').textContent=Math.round(bat)+'%';
+  $('sp').textContent='⚡'+sparks;
+  $('goal').textContent=sparks<2
+    ?'🎯 אספו 2 ניצוצות צהובים ⚡ (יש לכם '+sparks+')'
+    :'🎯 עקבו אחרי החץ הכתום אל מולקולה עם ?';
+  requestAnimationFrame(loop);
+}
+
+const aim=e=>{const r=c.getBoundingClientRect();target={x:(e.clientX-r.left)*400/r.width,y:(e.clientY-r.top)*620/r.height}};
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);aim(e)};
+c.onpointermove=e=>{if(e.buttons)aim(e)};
+c.onpointerup=c.onpointercancel=()=>target=null;
+onkeydown=e=>{if(!paused&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD'].includes(e.code)){e.preventDefault();keys[e.code]=1;target=null}};
+onkeyup=e=>delete keys[e.code];
+
+let ac, timer, mute=false, beat=0;
+function note(f,len,type,vol){
+  const o=ac.createOscillator(), g=ac.createGain();
+  o.type=type; o.frequency.value=f;
+  g.gain.setValueAtTime(vol,ac.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+len);
+  o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime+len);
+}
+function music(){
+  try{
+    if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();
+    ac.resume();
+    if(!timer)timer=setInterval(()=>{
+      if(mute)return;
+      const root=[220,175,262,196][(beat>>3)%4];
+      note(root*[1,1.5,2,1.5,2.5,2,1.5,2][beat%8],.22,'triangle',.05);
+      if(beat%4===0)note(root/2,.6,'sine',.1);
+      beat++;
+    },230);
+  }catch(e){}
+}
+$('mu').onclick=()=>{mute=!mute;$('mu').textContent=mute?'🔇':'🔊';music()};
+$('repBtn').onclick=showReport;
+
+reset();
+showIntro();
+requestAnimationFrame(loop);
+})();
 </script>
-<script src="vendor/three.bundle.js"></script>
-<script src="js/content.js"></script>
-<script src="js/models.js"></script>
-<script src="js/world.js"></script>
-<script src="js/fx.js"></script>
-<script src="js/audio.js"></script>
-<script src="js/infographics.js"></script>
-<script src="js/onboarding.js"></script>
-<script src="js/ui.js"></script>
-<script src="js/game.js"></script>
 </body>
 </html>
-מציג את index.html.
