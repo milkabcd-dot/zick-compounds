@@ -57,14 +57,50 @@ canvas{width:100%;border:5px solid #040712;border-radius:26px;touch-action:none;
 #box::-webkit-scrollbar{display:none;width:0;height:0}
 #box[hidden]{display:none}
 .in{max-width:410px;width:100%;margin:auto;overflow-x:hidden}
-.hero{text-align:center;margin:4px 0 8px}
-.hero h1{margin:6px 0 2px;font-size:1.55rem;color:var(--gold);font-weight:900}
-.hero p.sub{margin:0 0 10px;color:var(--teal);font-weight:700;font-size:1.05rem}
+.hero{text-align:center;margin:2px 0 8px}
+.hero h1{margin:6px 0 2px;font-size:1.5rem;color:var(--gold);font-weight:900}
+.hero p.sub{margin:0 0 8px;color:var(--teal);font-weight:700;font-size:1rem}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+.step-btn{
+  margin:0;
+  justify-content:center;
+  text-align:center;
+  padding:8px 6px;
+  border-radius:10px;
+  background:#0b132b;
+  border:2px solid #263765;
+  color:#b6c7ea;
+  font-weight:700;
+  font-size:.84rem;
+}
+.step-btn.active{background:#132a44;border-color:var(--teal);color:var(--ink)}
+.step-panel[hidden]{display:none}
+.step-list{display:flex;flex-direction:column;gap:8px;margin:8px 0 12px}
+.step-item{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  background:var(--card);
+  border:1px solid #24335f;
+  border-radius:12px;
+  padding:10px 12px;
+  font-size:.9rem;
+}
+.step-num{
+  background:var(--gold);
+  color:#241800;
+  font-weight:900;
+  min-width:24px;
+  height:24px;
+  line-height:24px;
+  text-align:center;
+  border-radius:50%;
+  flex-shrink:0;
+}
+
 .tag{display:inline-block;background:var(--teal);color:#04241c;border-radius:8px;padding:2px 12px;font-weight:900;font-size:.82rem}
-.story{background:var(--card);border-right:4px solid var(--purple);border-radius:10px;padding:10px 12px;font-size:.92rem;margin:10px 0;word-wrap:break-word}
-.rules{background:var(--card);border-radius:12px;padding:10px 14px;font-size:.9rem;margin:10px 0;border:1px solid #24335f}
-.rules h3{margin:0 0 6px;color:var(--gold);font-size:1rem}
-.rules div{margin:5px 0}
+.story{background:var(--card);border-right:4px solid var(--purple);border-radius:10px;padding:11px 13px;font-size:.94rem;margin:10px 0;word-wrap:break-word}
 h2{color:var(--gold);margin:10px 0 6px;font-weight:900;font-size:1.25rem}
 button{display:flex;gap:10px;align-items:center;width:100%;text-align:right;margin-top:9px;padding:11px 12px;font:inherit;color:var(--ink);background:var(--card);border:2px solid #263765;border-radius:12px;cursor:pointer;word-wrap:break-word}
 button:hover:not(:disabled){border-color:var(--teal)}
@@ -182,7 +218,7 @@ const STARS=Array.from({length:120},(_,i)=>({
   col:i%7===0?'#a5f3fc':i%11===0?'#fde68a':'#ffffff'
 }));
 
-const ZICK_SVG=`<svg viewBox="0 0 120 120" width="96" height="96" aria-label="זיק הרובוט">
+const ZICK_SVG=`<svg viewBox="0 0 120 120" width="90" height="90" aria-label="זיק הרובוט">
   <defs>
     <radialGradient id="hg" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="65%" stop-color="#d7e4f2"/><stop offset="100%" stop-color="#7c93b5"/></radialGradient>
     <radialGradient id="th" cx="50%" cy="20%" r="80%"><stop offset="0%" stop-color="#3ff0c2"/><stop offset="100%" stop-color="#3ff0c200"/></radialGradient>
@@ -252,24 +288,49 @@ function btn(d,t,f,cls='go'){const e=document.createElement('button');e.type='bu
 function close(){$('box').hidden=true;paused=false;safe=1.6}
 
 function showIntro(){
+  let cur=0;
   const d=screen(`
     <div class="hero">
       ${ZICK_SVG}
       <h1>זיק - רובוט התרכובות</h1>
       <p class="sub">מחזירים את זיק לכדור הארץ</p>
     </div>
-    <p class="story"><b>מי זה זיק?</b> זיק הוא רובוט מחקר קטן שהחללית שלו התרסקה על כוכב מרוחק, ומכל הדלק שלו התרוקן. כדי לעזור לו להמריא ולחזור הביתה לכדור הארץ, עליכם לפענח 10 מולקולות מדעיות המפוזרות על הכוכב.</p>
-    <div class="rules">
-      <h3>כללי המשחק</h3>
-      <div>🕹️ <b>תנועה:</b> גררו באצבע על המסך, או השתמשו בחצים / מקשי WASD.</div>
-      <div>⚡ <b>ניצוצות צהובים:</b> משמשים כ"מפתח" לפתיחת מולקולה נעולה (צריך 2 ניצוצות לכל מולקולה).</div>
-      <div>⭐ <b>כוכבים זוהרים:</b> בונוס תדלוק שמעניק +2 ניצוצות ו-50 נקודות.</div>
-      <div>🟣 <b>כדורי אנטי-חומר נעים:</b> היזהרו מהם! פגיעה גונבת 2 ניצוצות.</div>
-      <div>🗺️ <b>מפת החידות:</b> בפינה השמאלית למעלה תראו את כל המולקולות שנותרו לפענוח.</div>
-      <div>❓ <b>פענוח מולקולה:</b> עקבו אחרי החץ הכתום, געו במולקולה עם ? וענו נכון כדי למלא את המכל ל-100%.</div>
+    <div class="steps">
+      <button type="button" class="step-btn active" data-i="0">1. מי זה זיק?</button>
+      <button type="button" class="step-btn" data-i="1">2. מה עושים?</button>
+      <button type="button" class="step-btn" data-i="2">3. סכנות ומפה</button>
+    </div>
+    <div class="step-panel" data-p="0">
+      <p class="story">זיק הוא רובוט מחקר שהחללית שלו התרסקה על כוכב רחוק והמכל שלו ריק. עליכם לפענח <strong>10 מולקולות</strong> כדי למלא את המכל ל-100% ולהחזיר אותו הביתה.</p>
+    </div>
+    <div class="step-panel" data-p="1" hidden>
+      <div class="step-list">
+        <div class="step-item"><span class="step-num">1</span><div><b>נועים במרחב:</b> גררו באצבע על המסך או השתמשו בחצים / WASD.</div></div>
+        <div class="step-item"><span class="step-num">2</span><div><b>אוספים ⚡:</b> צריך 2 ניצוצות צהובים כדי לפתוח מולקולה.</div></div>
+        <div class="step-item"><span class="step-num">3</span><div><b>פוגשים ? ועונים:</b> עקבו אחרי החץ הכתום, געו במולקולה וענו נכון.</div></div>
+      </div>
+    </div>
+    <div class="step-panel" data-p="2" hidden>
+      <div class="step-list">
+        <div class="step-item"><span class="step-num">🟣</span><div><b>אנטי-חומר:</b> פגיעה גונבת 2 ניצוצות — התחמקו מהם.</div></div>
+        <div class="step-item"><span class="step-num">⭐</span><div><b>כוכבי בונוס:</b> מעניקים +2 ניצוצות ו-50 נקודות.</div></div>
+        <div class="step-item"><span class="step-num">🗺️</span><div><b>מפת החידות:</b> בפינה השמאלית למעלה רואים כמה תרכובות עוד נשארו.</div></div>
+      </div>
     </div>
   `);
-  btn(d,'למשימה! 🚀',()=>{music();close()});
+  const sBtns=[...d.querySelectorAll('.step-btn')];
+  const panels=[...d.querySelectorAll('.step-panel')];
+  const actionBtn=btn(d,'הבא ←',()=>{
+    if(cur<2){setStep(cur+1)}
+    else{music();close()}
+  });
+  function setStep(i){
+    cur=i;
+    sBtns.forEach((b,k)=>b.classList.toggle('active',k===i));
+    panels.forEach((pEl,k)=>pEl.hidden=k!==i);
+    actionBtn.textContent=i<2?'הבא ←':'מתחילים! 🚀';
+  }
+  sBtns.forEach(b=>b.onclick=()=>setStep(Number(b.dataset.i)));
 }
 
 function showReport(){
@@ -566,7 +627,7 @@ c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);aim(e)};
 c.onpointermove=e=>{if(e.buttons)aim(e)};
 c.onpointerup=c.onpointercancel=()=>target=null;
 onkeydown=e=>{if(!paused&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD'].includes(e.code)){e.preventDefault();keys[e.code]=1;target=null}};
-onkeyup=e=>delete keys[e.key];
+onkeyup=e=>delete keys[e.code];
 
 let ac, timer, mute=false, beat=0;
 function note(f,len,type,vol){
