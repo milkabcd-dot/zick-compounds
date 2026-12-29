@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8"><title>Zick image renderer</title>
+<style>@font-face{font-family:Rubik;src:url(../assets/fonts/rubik-latin.woff2);font-weight:400 900}body{margin:0;font-family:Rubik}</style>
+<b style="font-weight:800">x</b>
+<script src="../vendor/three.bundle.js"></script><script src="../js/content.js"></script><script src="../js/models.js"></script><script src="dioramas.js"></script>
+<script>
+const T=THREE;const r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});document.body.append(r.domElement);
+r.shadowMap.enabled=true;r.toneMapping=T.NeutralToneMapping;r.toneMappingExposure=1.05;
+const env=new T.PMREMGenerator(r).fromScene(new T.RoomEnvironment(),.04).texture;
+function shot(w,h,build,{pos=[0,2.6,8.4],look=[0,1.55,0],fov=35,bg=null,floor=false}={}){
+  const s=new T.Scene();s.environment=env;s.environmentIntensity=.55;
+  if(bg){const c=document.createElement('canvas');c.width=16;c.height=256;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,bg[0]);g.addColorStop(1,bg[1]);x.fillStyle=g;x.fillRect(0,0,16,256);s.background=new T.CanvasTexture(c);s.background.colorSpace=T.SRGBColorSpace}
+  s.add(new T.HemisphereLight('#fff1dc','#5a7fa0',1.1));const d=new T.DirectionalLight('#fff0d4',2.3);d.position.set(-4,7,5);d.castShadow=true;d.shadow.mapSize.set(2048,2048);d.shadow.radius=5;Object.assign(d.shadow.camera,{left:-7,right:7,top:7,bottom:-7});d.shadow.bias=-.0004;d.shadow.normalBias=.03;s.add(d);
+  const g=new T.Group();build(g);s.add(g);
+  const c=new T.PerspectiveCamera(fov,w/h,.1,100);c.position.set(...pos);c.lookAt(...look);
+  r.setPixelRatio(1);r.setSize(w,h);r.setClearColor(0,0);r.render(s,c);return r.domElement.toDataURL('image/webp',.88)}
+const obj=(f,o)=>shot(420,420,g=>{f(g)},o);
+window.renderAll=async()=>{await document.fonts.load('800 40px Rubik');const o={};
+  Z.DIORAMAS.forEach((d,i)=>o['q'+i]=shot(960,440,g=>d.make(g),{bg:d.bg}));
+  const zick=(m,lv,ry=-.35)=>g=>{const z=Z.makeZick();z.mood(m);z.level(lv);z.root.rotation.y=ry;z.arms[1].rotation.z=m==='happy'?2.4:.25;g.add(z.root)};
+  const zo={pos:[0,1.4,6],look:[0,1.12,0],fov:28};
+  o.zick=obj(zick('happy',1),zo);o['zick-sad']=obj(zick('sad',0),zo);
+  const it={pos:[0,.5,4],look:[0,0,0]};
+  o.spark=obj(g=>{const m=Z.makeSpark();m.children[1].visible=false;m.spin.rotation.y=-.45;m.spin.scale.setScalar(1.7);g.add(m)},it);
+  o.star=obj(g=>{const m=Z.makeStar();m.children[1].visible=false;m.spin.rotation.y=-.3;m.spin.children.slice(1).forEach(c=>c.visible=false);m.scale.setScalar(1.35);g.add(m)},it);
+  o.anti=obj(g=>{const m=Z.makeAnti();m.children[2].visible=false;g.add(m)},it);
+  const cap=n=>g=>{const m=Z.makeCapsule();m.charge(n);m.glowS.visible=false;if(n){m.mark.visible=false;m.top.visible=false;const x=Z.makeModel('H2O',.8);x.position.y=1.7;g.add(x)}g.add(m)};
+  const co={pos:[0,2.6,7],look:[0,1.25,0],fov:28};o['capsule-locked']=obj(cap(0),co);o['capsule-open']=obj(cap(2),co);
+  o.earth=obj(g=>{const e=Z.makeEarth(1.05);e.children[1].visible=false;g.add(e)},{pos:[0,0,4.6],look:[0,0,0]});
+  return o};
+</script>
