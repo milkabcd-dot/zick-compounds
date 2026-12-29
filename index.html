@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>זיק - רובוט התרכובות</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#060b1e;
+  --card:#101936;
+  --ink:#eefaff;
+  --teal:#3ff0c2;
+  --gold:#ffc93c;
+  --bad:#ff5d73;
+  --ok:#3ecf6e;
+  --purple:#b06cf7;
+  box-sizing:border-box;
+  padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);
+}
+body{
+  margin:0;
+  background:radial-gradient(circle at 20% 20%,#1b1548 0%,#060b1e 55%,#040612 100%);
+  min-height:100vh;
+  color:var(--ink);
+  font:16px/1.55 Rubik,Arial,sans-serif;
+}
+main{position:relative;max-width:440px;margin:auto;padding:8px}
+#top{display:flex;gap:6px;align-items:center;font-weight:900;font-size:.92rem}
+#bar{flex:1;height:26px;border:2px solid var(--ink);border-radius:14px;position:relative;overflow:hidden;text-align:center;line-height:26px;background:#0a1128}
+#fill{position:absolute;inset:0 0 0 auto;background:linear-gradient(90deg,var(--teal),#1fa37f);width:0;transition:width .5s}
+#bar span{position:relative;text-shadow:0 1px 3px #000}
+.icon-btn{width:auto;margin:0;padding:4px 10px;border-radius:10px;background:var(--card);border:2px solid #2b3a67;color:var(--ink);cursor:pointer;font:inherit;font-size:.9rem}
+.icon-btn:hover{border-color:var(--teal)}
+#goal{margin-top:6px;font-weight:700;color:var(--gold);text-align:center;font-size:.92rem}
+canvas{width:100%;border:5px solid #040712;border-radius:26px;touch-action:none;display:block;margin-top:6px;box-shadow:0 0 32px #3ff0c233;background:#070b1d}
+.credit{text-align:center;font-size:.78rem;color:#93a3c7;margin:8px 0 4px}
+#box{position:fixed;inset:0;overflow:auto;background:rgba(5,9,24,.94);backdrop-filter:blur(6
