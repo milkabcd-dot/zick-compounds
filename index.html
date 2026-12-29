@@ -366,6 +366,7 @@ canvas{
   #box .win-earth,#box .win-zick{animation:none}
 }
 
+#box .tag.topic{display:block;text-align:center;font-size:1.5rem;font-weight:900;line-height:1.35;padding:12px 16px;border:2px solid var(--teal);border-radius:16px;background:rgba(63,240,194,.18);color:#fff}
 </style>
 </head>
 <body>
@@ -438,6 +439,19 @@ const M=[
    'המספר 2 שמחוץ לסוגריים מכפיל את כל מה שבתוכם: אטום Ca אחד, 2 אטומי O ו-2 אטומי H.']
 ];
 
+// הסבר לכל מסיח, לפי סדר התשובות השגויות בכל שאלה
+const WHY=[
+ ['המסה בלבד לא יוצרת גז שמעכיר מי סיד. חשבו: האם הופיע כאן חומר חדש?','בניסוי לא חיממו דבר. בועות יכולות להופיע גם בלי רתיחה.','אוויר רגיל כמעט לא מעכיר מי סיד בזמן קצר. איזה גז כן?'],
+ ['יסוד אי אפשר לפרק כימית לחומרים פשוטים יותר. מה קרה כאן למים?','תערובת מפרידים בתהליך פיזיקלי, והיחס בין מרכיביה יכול להשתנות. שימו לב ליחס הקבוע בין הגזים.','באידוי מתקבלים אדי מים, אותו חומר. כאן התקבלו שני גזים.'],
+ ['במי ים יש כמה חומרים שאפשר להפריד בתהליך פיזיקלי. מה זה אומר עליהם?','מלח בישול בנוי משני יסודות: נתרן וכלור.','אידוי הוא תהליך פיזיקלי. הוא מפריד תערובת ולא מפרק תרכובות.'],
+ ['שינוי מצב צבירה לא יוצר חומרים חדשים. כאן נוצרו פחם ומים.','הסוכר היה לבן ויבש. מאין הגיעו הפחם והמים?','זכוכית לא משחררת מים בחימום כזה. חשבו ממה בנוי הסוכר.'],
+ ['4 הוא מספר האטומים במולקולה אחת. מה אומר המספר 2 שלפני הנוסחה?','המקדם 2 מכפיל את כל אטומי המולקולה, גם את החנקן וגם את המימן.','אין לחבר את המקדם למספר האטומים. מקדם מכפיל.'],
+ ['תרכובת מכילה לפחות שני יסודות שונים. כמה סוגי אטומים יש כאן?','בתערובת החומרים אינם קשורים זה לזה. כאן האטומים קשורים.','תמיסה היא תערובת של כמה חומרים. כאן יש סוג מולקולה אחד.'],
+ ['אם כל הגופרית הייתה מתאדה, הברזל היה נשאר והמגנט היה מושך אותו.','המגנט עבד לפני החימום. מה השתנה בחומר?','אטומים לא נעלמים. הברזל עדיין שם, אבל באיזו צורה?'],
+ ['24 הוא מספר כל האטומים. השאלה היא על סוגי יסודות.','6 הוא מספר אטומי הפחמן (וגם החמצן). כמה אותיות שונות יש בנוסחה?','12 הוא מספר אטומי המימן. ספרו סוגי יסודות.'],
+ ['מסה לא נוצרת מאין. מה יכול היה להצטרף מהסביבה?','העלייה במסה צפויה בניסוי כזה, גם במאזניים תקינים. חשבו על האוויר.','אור אינו מוסיף מסה שמאזניים יכולים למדוד. מה יש באוויר?'],
+ ['המספר 2 שמחוץ לסוגריים חל גם על החמצן שבתוכם.','בסוגריים יש O אחד ו־H אחד, והם מוכפלים ב־2. ספרו רק את החמצן.','4 הוא מספר אטומי החמצן והמימן יחד.']
+];
 const AT=[[400,1140],[170,980],[630,960],[260,790],[600,720],[180,580],[520,510],[250,360],[610,300],[380,145]];
 const TOPICS=[...new Set(M.map(m=>m[3]))];
 const stats=Object.fromEntries(TOPICS.map(t=>[t,{ok:0,tot:0}]));
@@ -538,7 +552,7 @@ function showIntro(){
     </div>
     <div class="step-panel" data-p="1" hidden>
       <div class="step-list">
-        <div class="step-item"><span class="step-num">1</span><div><b>נועים במרחב:</b> גררו באצבע על המסך או השתמשו בחצים / WASD.</div></div>
+        <div class="step-item"><span class="step-num">1</span><div><b>תנועה במרחב:</b> גררו באצבע על המסך או השתמשו בחצים / WASD.</div></div>
         <div class="step-item"><span class="step-num">2</span><div><b>אוספים ⚡:</b> צריך 2 ניצוצות צהובים כדי לפתוח מולקולה.</div></div>
         <div class="step-item"><span class="step-num">3</span><div><b>פוגשים ? ועונים:</b> עקבו אחרי החץ הכתום, געו במולקולה וענו נכון.</div></div>
       </div>
@@ -547,7 +561,7 @@ function showIntro(){
       <div class="step-list">
         <div class="step-item"><span class="step-num">🟣</span><div><b>אנטי-חומר:</b> פגיעה גונבת 2 ניצוצות — התחמקו מהם.</div></div>
         <div class="step-item"><span class="step-num">⭐</span><div><b>כוכבי בונוס:</b> מעניקים +2 ניצוצות ו-50 נקודות.</div></div>
-        <div class="step-item"><span class="step-num">🗺️</span><div><b>מפת החידות:</b> בפינה השמאלית למעלה רואים כמה תרכובות עוד נשארו.</div></div>
+        <div class="step-item"><span class="step-num">🗺️</span><div><b>מפת החידות:</b> בפינה השמאלית למעלה: ? צהוב הוא חידה שנותרה, ✓ ירוק חידה שנפתרה, והנקודה הכחולה היא זיק.</div></div>
       </div>
     </div>
   `);
@@ -583,6 +597,7 @@ function showReport(){
 }
 
 function showWin(){
+  sfx([523,659,784,1047,784,1047,1319]);
   const d=screen(`
     <span class="tag">המשימה הושלמה!</span>
     <h2>זיק בדרך לכדור הארץ 🌍🚀</h2>
@@ -599,13 +614,13 @@ function showWin(){
 function mission(o){
   const m=o.m;
   const d=screen(`
-    <span class="tag">${m[3]} · ${m[0]}</span>
+    <span class="tag topic">${m[3]} · ${m[0]}</span>
     <p class="story">${m[5]}</p>
     <h2>${m[4]} · <bdi dir="ltr">${m[1]}</bdi></h2>
     <b>${m[6]}</b>
   `);
   let sel=null, selEl=null, checked=false;
-  const opts=m.slice(7,11).map((t,i)=>({t,ok:!i})).sort(()=>Math.random()-.5);
+  const opts=m.slice(7,11).map((t,i)=>({t,ok:!i,why:i?WHY[M.indexOf(m)][i-1]:''})).sort(()=>Math.random()-.5);
   const els=opts.map((a,i)=>{
     const e=btn(d,'',()=>{
       if(checked)return;
@@ -628,7 +643,8 @@ function mission(o){
       checked=true; asked++; stats[m[3]].tot++;
       els.forEach(k=>k.disabled=true);
       if(sel.ok){
-        right++; stats[m[3]].ok++;
+        right++; stats[m[3]].ok++; sfx([523,659,784,1047]);
+        const bonus=o.missed?0:50; score+=bonus;
         selEl.classList.add('correct');
         const idx=items.indexOf(o);
         if(idx>=0)items.splice(idx,1);
@@ -636,13 +652,13 @@ function mission(o){
         score+=100;
         pop(o.x,o.y,'#3ff0c2',26);
         fbBox.className='feedback ok';
-        fbBox.innerHTML=`<h3>נכון מאוד! ${m[2]} (<bdi dir="ltr">${m[1]}</bdi>)</h3><div>${m[11]}</div>`;
+        fbBox.innerHTML=`<h3>נכון מאוד! ${m[2]} (<bdi dir="ltr">${m[1]}</bdi>)</h3><div>${m[11]}</div>${bonus?'<div><b>⭐ הצלחה בניסיון הראשון: בונוס 50 נקודות!</b></div>':''}`;
         fbBox.hidden=false;
         go.textContent=bat>=100?'להמראה לכדור הארץ! 🚀':'חזרה לזיק';
       }else{
-        selEl.classList.add('wrong');
+        selEl.classList.add('wrong'); o.missed=true; sfx([330,247]);
         fbBox.className='feedback bad';
-        fbBox.innerHTML=`<h3>עדיין לא מדויק</h3><div>קראו שוב את הסיפור ונסו לחשוב מה השתנה בחומר או באטומים.</div>`;
+        fbBox.innerHTML=`<h3>עדיין לא מדויק</h3><div>${sel.why}</div>`;
         fbBox.hidden=false;
         go.textContent='לנסות שוב';
       }
@@ -684,11 +700,11 @@ function update(d){
       if(o.y<70||o.y>H-70)o.vy*=-1;
     }
     if(dist(o,p)>(o.t==='m'?48:32))continue;
-    if(o.t==='s'){sparks++;score+=10;pop(o.x,o.y,'#ffe566',8);Object.assign(o,makeItem('s'))}
-    else if(o.t==='e'){score+=50;sparks+=2;pop(o.x,o.y,'#fde047',16);say('כוכב בונוס! +2 ניצוצות ו-50 נק׳');Object.assign(o,makeItem('e'))}
+    if(o.t==='s'){sfx([988,1319],.05);sparks++;score+=10;pop(o.x,o.y,'#ffe566',8);Object.assign(o,makeItem('s'))}
+    else if(o.t==='e'){sfx([784,988,1319,1568]);score+=50;sparks+=2;pop(o.x,o.y,'#fde047',16);say('כוכב בונוס! +2 ניצוצות ו-50 נק׳');Object.assign(o,makeItem('e'))}
     else if(o.t==='h'){
       if(safe<=0){
-        sparks=Math.max(0,sparks-2); safe=1.5;
+        sparks=Math.max(0,sparks-2); safe=1.5; sfx([196,147,98]);
         pop(p.x,p.y,'#c084fc',14);
         say('פגיעת אנטי-חומר! איבדתם 2 ניצוצות');
       }
@@ -745,45 +761,91 @@ function drawZick(px,py){
 }
 
 function drawMinimap(){
-  const mx=12, my=12, mw=64, mh=116;
-  const leftMols=items.filter(o=>o.t==='m');
+  const mx=10, my=10, mw=96, mh=170, top=22;
+  const left=items.filter(o=>o.t==='m');
+  const next=[...left].sort((a,b)=>dist(a,p)-dist(b,p))[0];
+  const sx=v=>mx+7+(v/W)*(mw-14), sy=v=>my+top+5+(v/H)*(mh-top-10);
+  const dot=(a,b,r,col)=>{x.fillStyle=col;x.beginPath();x.arc(a,b,r,0,7);x.fill()};
   x.save();
-  x.fillStyle='rgba(6,11,30,.78)'; x.strokeStyle='rgba(63,240,194,.65)'; x.lineWidth=1.5;
-  x.beginPath(); x.roundRect(mx,my,mw,mh,10); x.fill(); x.stroke();
-  drawText('נותרו: '+leftMols.length,mx+mw/2,my+mh+13,11,'#ffc93c');
-  for(const m of leftMols){
-    const rx=mx+5+(m.x/W)*(mw-10), ry=my+5+(m.y/H)*(mh-10);
-    x.fillStyle='#ffc93c'; x.beginPath(); x.arc(rx,ry,3.2,0,7); x.fill();
+  x.fillStyle='rgba(6,11,30,.88)'; x.strokeStyle='#3ff0c2'; x.lineWidth=2;
+  x.beginPath(); x.roundRect(mx,my,mw,mh,12); x.fill(); x.stroke();
+  drawText('נותרו '+left.length+' מתוך '+M.length,mx+mw/2,my+13,11,'#ffd75e');
+  // האזור שרואים כרגע על המסך
+  x.strokeStyle='rgba(255,255,255,.4)'; x.lineWidth=1;
+  x.strokeRect(sx(cam.x),sy(cam.y),(400/W)*(mw-14),(620/H)*(mh-top-10));
+  // קו אל החידה הקרובה
+  if(next){
+    x.setLineDash([3,3]); x.strokeStyle='#ffb02e';
+    x.beginPath(); x.moveTo(sx(p.x),sy(p.y)); x.lineTo(sx(next.x),sy(next.y)); x.stroke(); x.setLineDash([]);
   }
-  const px=mx+5+(p.x/W)*(mw-10), py=my+5+(p.y/H)*(mh-10);
-  x.fillStyle='#3ff0c2'; x.beginPath(); x.arc(px,py,4+Math.sin(T*6)*0.7,0,7); x.fill();
+  M.forEach((m,i)=>{
+    const a=sx(AT[i][0]), b=sy(AT[i][1]), o=left.find(k=>k.m===m);
+    if(o){
+      if(o===next)dot(a,b,8+Math.sin(T*6),'rgba(255,176,46,.45)');
+      dot(a,b,5.5,'#ffc93c'); drawText('?',a,b+.5,9,'#241800');
+    }else{
+      dot(a,b,5.5,'#3ecf6e'); drawText('✓',a,b+.5,9,'#04210f');
+    }
+  });
+  dot(sx(p.x),sy(p.y),5,'#ffffff'); dot(sx(p.x),sy(p.y),3,'#00bfff');
   x.restore();
 }
 
+const BG=document.createElement('canvas'); BG.width=W; BG.height=H;
+(function(){
+  const g=BG.getContext('2d');
+  const circle=(a,b,r,f)=>{g.fillStyle=f;g.beginPath();g.arc(a,b,r,0,7);g.fill()};
+  const sky=g.createLinearGradient(0,0,0,H);
+  sky.addColorStop(0,'#1a0f3d'); sky.addColorStop(.35,'#0b1638'); sky.addColorStop(.7,'#082a40'); sky.addColorStop(1,'#130d30');
+  g.fillStyle=sky; g.fillRect(0,0,W,H);
+  [[150,230,300,'150,80,230'],[690,520,330,'20,180,180'],[120,900,320,'220,70,150'],[650,1180,340,'60,120,240']].forEach(([a,b,r,col])=>{
+    const n=g.createRadialGradient(a,b,0,a,b,r);
+    n.addColorStop(0,'rgba('+col+',.34)'); n.addColorStop(1,'rgba('+col+',0)');
+    circle(a,b,r,n);
+  });
+  // סריג משושים עדין
+  g.strokeStyle='rgba(150,200,255,.07)'; g.lineWidth=1.5;
+  const R=46, hw=R*Math.sqrt(3);
+  for(let row=0;row*R*1.5<H+R;row++)for(let col=0;col*hw<W+hw;col++){
+    const a=col*hw+(row%2)*hw/2, b=row*R*1.5;
+    g.beginPath();
+    for(let k=0;k<6;k++){const t=Math.PI/6+k*Math.PI/3; g.lineTo(a+R*Math.cos(t),b+R*Math.sin(t))}
+    g.closePath(); g.stroke();
+  }
+  // מולקולות מרחפות ברקע
+  [[90,480,.3],[710,330,2.1],[430,690,1.2],[730,860,.8],[100,1190,2.6],[520,1270,.1]].forEach(([a,b,t])=>{
+    const pts=[0,2.1,4.2].map(k=>[a+Math.cos(t+k)*38,b+Math.sin(t+k)*38]);
+    g.strokeStyle='rgba(165,243,252,.16)'; g.lineWidth=5;
+    pts.forEach(q=>{g.beginPath();g.moveTo(a,b);g.lineTo(q[0],q[1]);g.stroke()});
+    circle(a,b,15,'rgba(176,108,247,.25)');
+    pts.forEach(q=>circle(q[0],q[1],10,'rgba(63,240,194,.22)'));
+  });
+  // כוכבי לכת
+  const planet=(a,b,r,c1,c2)=>{
+    const q=g.createRadialGradient(a-r*.35,b-r*.35,r*.1,a,b,r);
+    q.addColorStop(0,c1); q.addColorStop(1,c2); circle(a,b,r,q);
+  };
+  planet(660,170,66,'#8b7cf0','#201650');
+  g.strokeStyle='rgba(255,214,120,.5)'; g.lineWidth=6;
+  g.beginPath(); g.ellipse(660,170,108,24,-.25,-.3,Math.PI+.3); g.stroke();
+  planet(120,780,38,'#ff9ab5','#4a1743');
+  // קרקע הכוכב שממנו זיק יוצא
+  planet(400,1900,540,'#4b3b86','#171036');
+  [[250,1405,34],[540,1425,46],[690,1442,22]].forEach(([a,b,r])=>{
+    g.fillStyle='rgba(10,6,30,.35)'; g.beginPath(); g.ellipse(a,b,r,r*.32,0,0,7); g.fill();
+  });
+})();
+
 function draw(){
   cam={x:Math.max(0,Math.min(W-400,p.x-200)),y:Math.max(0,Math.min(H-620,p.y-390))};
-  const bg=x.createLinearGradient(0,0,0,620);
-  bg.addColorStop(0,'#06091a'); bg.addColorStop(.5,'#0d102c'); bg.addColorStop(1,'#050817');
-  x.fillStyle=bg; x.fillRect(0,0,400,620);
-
   x.save(); x.translate(-cam.x,-cam.y);
-
-  const neb=[[180,260,'rgba(112,56,196,.18)',220],[620,540,'rgba(24,148,166,.15)',240],[240,980,'rgba(180,58,128,.12)',210],[580,1220,'rgba(56,112,216,.15)',230]];
-  for(const [nx,ny,nc,nr] of neb){
-    const ng=x.createRadialGradient(nx,ny,10,nx,ny,nr);
-    ng.addColorStop(0,nc); ng.addColorStop(1,'rgba(0,0,0,0)');
-    x.fillStyle=ng; x.beginPath(); x.arc(nx,ny,nr,0,7); x.fill();
-  }
+  x.drawImage(BG,0,0);
 
   for(const s of STARS){
     x.globalAlpha=.35+.65*(0.5+0.5*Math.sin(T*2.2+s.ph));
     x.fillStyle=s.col; x.beginPath(); x.arc(s.x,s.y,s.r,0,7); x.fill();
   }
   x.globalAlpha=1;
-
-  x.fillStyle='#1f2952'; x.beginPath(); x.arc(640,180,46,0,7); x.fill();
-  x.strokeStyle='rgba(165,243,252,.35)'; x.lineWidth=4; x.beginPath(); x.ellipse(640,180,74,16,-0.25,0,7); x.stroke();
-  x.fillStyle='#2a1e4d'; x.beginPath(); x.arc(140,830,30,0,7); x.fill();
 
   for(const o of items){
     const y=o.y+Math.sin(T*3+o.ph)*4;
@@ -869,6 +931,10 @@ function note(f,len,type,vol){
   g.gain.setValueAtTime(vol,ac.currentTime);
   g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+len);
   o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime+len);
+}
+function sfx(freqs,vol=.12){
+  if(!ac||mute)return;
+  freqs.forEach((f,i)=>setTimeout(()=>note(f,.18,'square',vol*.5),i*85));
 }
 function music(){
   try{
